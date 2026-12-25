@@ -3,8 +3,13 @@
 NOTE: THERE IS CURRENTLY NO WIKI FOR THIS SDK!
 
 MateSDK is a Software Development Kit (SDK) for creating modifications for MateEngine 2.
-
 It allows you to create custom content and mods that can be safely published to the Steam Workshop.
+
+## **Installation**
+Create a folder inside your current Unity Project (Supported Unity 2022 up to Unity 6.X, Unity 7.X) and call it "MateSDK"
+Drop the content from this Repository inside this folder. The Unity Toolbar will now show a new tab "MateEngine". Click it and choose MateSDK.
+
+Currently theres no .unitypackage so please just use this way to install the MateSDK.
 
 ## **Supported Features**
 
