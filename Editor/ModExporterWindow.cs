@@ -62,7 +62,11 @@ public class ModExporterWindow : EditorWindow
         buildTarget = (BuildTarget)EditorGUILayout.EnumPopup("Build Target", buildTarget);
         standardModType = (StandardModType)EditorGUILayout.EnumPopup("Mode Type", standardModType);
         GUI.enabled = exportObject != null && !string.IsNullOrEmpty(modName);
-        if (GUILayout.Button("Export Mod", GUILayout.Height(40))) ExportMod();
+        if (GUILayout.Button("Export Mod", GUILayout.Height(40)))
+        {
+            try { ExportMod(); }
+            catch (InvalidDataException error) { EditorUtility.DisplayDialog("Export blocked", error.Message, "OK"); }
+        }
         GUI.enabled = true;
     }
 

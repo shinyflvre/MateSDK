@@ -2,7 +2,6 @@ using System;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.Video;
 using Object = UnityEngine.Object;
 
 public class MEModelExporter : EditorWindow
@@ -65,7 +64,6 @@ public class MEModelExporter : EditorWindow
         }
         finally { DestroyImmediate(copy); }
         build.Model(prefab);
-        CopyLocalVideos(setup.source, Path.GetDirectoryName(Path.GetFullPath(output)));
     }
 
     internal static GameObject EditableCopy(MEModelSetup setup, string path)
@@ -114,18 +112,6 @@ public class MEModelExporter : EditorWindow
         {
             DestroyImmediate(copy);
             throw;
-        }
-    }
-
-    static void CopyLocalVideos(GameObject model, string directory)
-    {
-        foreach (var video in model.GetComponentsInChildren<VideoPlayer>(true))
-        {
-            if (video.source != VideoSource.Url || !File.Exists(video.url)) continue;
-            var path = Path.Combine(directory, Path.GetFileName(video.url));
-            if (File.Exists(path)) continue;
-            try { File.Copy(video.url, path); }
-            catch (IOException e) { Debug.LogWarning("Copy the external video manually. " + e.Message); }
         }
     }
 }

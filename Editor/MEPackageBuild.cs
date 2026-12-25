@@ -31,6 +31,7 @@ internal sealed class MEPackageBuild : IDisposable
 
     internal string SavePrefab(GameObject copy, string name)
     {
+        MEVideoPolicy.ValidatePrefab(copy);
         var path = assets + "/" + name + ".prefab";
         PrefabUtility.SaveAsPrefabAsset(copy, path, out bool ok);
         if (!ok) throw new InvalidDataException("Unity could not save the export prefab. Check for missing scripts.");
@@ -39,6 +40,9 @@ internal sealed class MEPackageBuild : IDisposable
 
     string Build(string[] files, BuildTarget target)
     {
+        foreach (var file in files)
+            if (file.EndsWith(".anim", StringComparison.OrdinalIgnoreCase))
+                MEVideoPolicy.ValidateClip(AssetDatabase.LoadAssetAtPath<AnimationClip>(file));
         Directory.CreateDirectory(staging);
         var build = new AssetBundleBuild { assetBundleName = "me_" + id.ToLowerInvariant(), assetNames = files };
         var result = BuildPipeline.BuildAssetBundles(staging, new[] { build },
