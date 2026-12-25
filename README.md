@@ -38,3 +38,9 @@ For security reasons, AssetBundle mods are subject to the following restrictions
 If you want to create more advanced modifications that require custom scripts, you may contact me to request access to the MateEngine 2 source code.
 
 Alternatively, you can wait for the public release of **ME Visual Graph**, a visual scripting system currently in development that will allow creators to build more advanced and interactive modifications without requiring custom C# scripts.
+
+## **LICENSE**
+MateProV2 License. 
+https://github.com/shinyflvre/Mate-Engine/wiki/MateEngine-Pro-License-(v2.1)
+
+The License may be changed at any time i want to change it.
